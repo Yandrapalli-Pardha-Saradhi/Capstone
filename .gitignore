@@ -1,0 +1,54 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python environments, caches and build output
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# IDE and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local logs, temporary investigations and generated audit output
+*.log
+*.out
+*.err
+/_*
+/_audit/
+/audit_slice_*.txt
+/AUDIT_BASELINE.md
+/cond*.txt
+/cond*.log
+/cond*.ps1
+/repro_*.py
+/test_claims.py
+/test_db.py
+/data/test_*.py
+
+# Downloaded corpora, derived datasets and local search indexes
+/data/raw/
+/data/processed/
+/data/embeddings/
+/data/search/
+
+# Evaluation outputs can contain verbatim model responses and evidence
+/evaluate/results/
+/evaluate/research_runs/

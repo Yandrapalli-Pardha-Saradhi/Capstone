@@ -1,0 +1,4 @@
+{"id": "cc-001", "question": "Where was Alexander Graham Bell born?", "source": "frontend/index.html:70 (UI example-question button, data-question attribute); corroborated by tests/test_bell_classification.py:3 and tests/test_bell_classification.py:637", "ground_truth": null}
+{"id": "cc-002", "question": "Who invented the telephone?", "source": "frontend/index.html:71 (UI example-question button, data-question attribute); corroborated by README.md:75 and tests/test_model_comparison.py:47", "ground_truth": null}
+{"id": "cc-003", "question": "What caused the 2008 financial crisis?", "source": "frontend/index.html:72 (UI example-question button, data-question attribute)", "ground_truth": null}
+{"id": "cc-004", "question": "Which planet has the shortest day?", "source": "frontend/index.html:73 (UI example-question button, data-question attribute)", "ground_truth": null}

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ask one question, compare answers from every AI model, and independently verify each one against real-world web evidence.">
+  <meta name="color-scheme" content="dark light">
+  <title>AI Response Verifier — Compare. Verify. Trust.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#question">Skip to question input</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="AI Response Verifier home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
+          <circle cx="12" cy="12" r="3.2"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>Verifier</strong>
+        <small>Compare. Verify. Trust.</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <span class="status-pill" title="Web verification engine is connected to live evidence retrieval">
+        <span class="status-dot" aria-hidden="true"></span>
+        Live evidence
+      </span>
+      <a class="nav-link" href="#how-it-works">How it works</a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">EVIDENCE-BACKED MODEL COMPARISON</p>
+      <h1 id="page-title">Ask one question.<br><em>Compare every answer against real evidence.</em></h1>
+      <p class="hero-copy">One question goes to GPT-OSS 120B, Gemini and Grok-2 unchanged. Each answer is independently verified against live web evidence, scored, and ranked — so you can trust the best answer.</p>
+
+      <section class="question-panel" aria-label="Question input">
+        <div class="question-panel-head">
+          <label for="question">Your question</label>
+          <span id="char-count" aria-live="polite">0 / 4,000</span>
+        </div>
+        <textarea id="question" maxlength="4000" rows="5" placeholder="Ask a question to compare across AI models…" aria-describedby="question-help"></textarea>
+        <div class="question-panel-foot">
+          <span id="question-help">The exact same question is sent to every configured model.</span>
+          <div class="question-actions">
+            <button id="clear-question" class="button button-quiet" type="button">Clear</button>
+            <button id="compare" class="button button-primary" type="button">
+              <span>Compare AI Answers</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <p id="input-message" class="input-message" role="status"></p>
+      </section>
+
+      <div class="examples" aria-label="Example questions">
+        <span class="examples-label">Try an example</span>
+        <button type="button" data-question="Where was Alexander Graham Bell born?">Bell's birthplace</button>
+        <button type="button" data-question="Who invented the telephone?">Telephone history</button>
+        <button type="button" data-question="What caused the 2008 financial crisis?">Financial crisis</button>
+        <button type="button" data-question="Which planet has the shortest day?">Planetary science</button>
+      </div>
+    </section>
+
+    <section id="empty-state" class="empty-state">
+      <div class="empty-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2M11 8v6M8 11h6"/></svg>
+      </div>
+      <div>
+        <p class="eyebrow">READY WHEN YOU ARE</p>
+        <h2>Ask one question.<br>We'll compare what the models say.</h2>
+        <p>Every generated answer is independently verified before it is ranked.</p>
+      </div>
+    </section>
+
+    <section id="loading" class="loading-card hidden" aria-live="polite" aria-busy="true">
+      <div class="loading-top">
+        <span class="loading-orbit" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">VERIFICATION ENGINE</p>
+          <h2 id="loading-title">Preparing your question</h2>
+          <p id="loading-copy">Getting the same prompt ready for every configured model.</p>
+        </div>
+      </div>
+      <ol id="loading-steps" class="loading-steps">
+        <li data-stage="0">Sending question to AI models</li>
+        <li data-stage="1">Collecting model answers</li>
+        <li data-stage="2">Extracting factual claims</li>
+        <li data-stage="3">Searching for web evidence</li>
+        <li data-stage="4">Verifying each claim</li>
+        <li data-stage="5">Computing reliability and ranking</li>
+      </ol>
+    </section>
+
+    <section id="error-state" class="error-card hidden" role="alert">
+      <div class="error-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18.1a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      </div>
+      <div>
+        <p class="eyebrow">COMPARISON UNAVAILABLE</p>
+        <h2 id="error-title">Unable to compare answers</h2>
+        <p id="error-text">Please check the backend service and try again.</p>
+      </div>
+      <button id="retry" class="button button-quiet" type="button">Try again</button>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <div class="results-inner">
+
+        <header class="question-summary" aria-label="Your question">
+          <div>
+            <p class="eyebrow">YOUR QUESTION</p>
+            <h2 id="question-output"></h2>
+          </div>
+          <div class="results-actions">
+            <button id="copy-recommendation" title="Copy the recommended answer to your clipboard" class="button button-quiet" type="button">Copy answer</button>
+            <button id="new-comparison" class="button button-primary" type="button">
+              <span>New comparison</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M20 20v-6h-6M20 9a8 8 0 0 0-14-3L4 10M4 15a8 8 0 0 0 14 3l2-4"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <section id="recommendation" class="recommendation" aria-labelledby="recommended-title"></section>
+
+        <section class="section-block reveal">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MODEL COMPARISON</p>
+              <h2>Reliability at a glance</h2>
+            </div>
+            <p>Scores weigh direct support, contradictions, uncertainty, evidence coverage, and source confidence.</p>
+          </div>
+          <div id="model-overview" class="model-overview"></div>
+        </section>
+
+        <section class="section-block reveal">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MODEL RELIABILITY</p>
+              <h2>Evidence-backed ranking</h2>
+            </div>
+            <p>Only verified, available models are ranked. Unavailable providers are listed separately.</p>
+          </div>
+          <div id="ranking-list" class="ranking-list"></div>
+        </section>
+
+        <section class="section-block reveal">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">VERIFICATION SUMMARY</p>
+              <h2>Across all verified answers</h2>
+            </div>
+            <p>Uncertain claims are never treated as false — they simply lack enough reliable evidence.</p>
+          </div>
+          <div id="verification-summary" class="verification-summary"></div>
+        </section>
+
+        <section class="section-block reveal">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">COMPARE GENERATED ANSWERS</p>
+              <h2>What each model said</h2>
+            </div>
+            <label class="search-control" for="model-search">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+              <input id="model-search" type="search" placeholder="Search answers">
+            </label>
+          </div>
+          <div id="answer-panels" class="answer-panels"></div>
+        </section>
+
+        <section class="section-block reveal">
+          <div class="section-heading claim-heading">
+            <div>
+              <p class="eyebrow">CLAIM VERIFICATION</p>
+              <h2>Inspect the evidence</h2>
+              <p>Each factual claim is checked against independent sources. Green is verified, red is contradicted, amber means evidence was insufficient.</p>
+            </div>
+            <div id="claim-filters" class="segmented" role="group" aria-label="Filter claims"></div>
+          </div>
+          <div id="claims-output" class="claims-output"></div>
+        </section>
+
+        <section class="section-block reveal">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">EVIDENCE SOURCES</p>
+              <h2>Every source consulted</h2>
+            </div>
+            <p>Sources are shown exactly as returned by web retrieval. Links open in a new tab.</p>
+          </div>
+          <div id="sources-output" class="sources-output"></div>
+        </section>
+
+      </div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works reveal" aria-labelledby="how-title">
+      <div class="how-heading">
+        <p class="eyebrow">HOW IT WORKS</p>
+        <h2 id="how-title">One question. Independent answers. Verifiable evidence.</h2>
+      </div>
+      <div class="flow-grid">
+        <article>
+          <span class="step-number">01</span>
+          <h3>Ask</h3>
+          <p>One question is sent unchanged to every configured model.</p>
+        </article>
+        <article>
+          <span class="step-number">02</span>
+          <h3>Generate</h3>
+          <p>Each model produces its own independent answer.</p>
+        </article>
+        <article>
+          <span class="step-number">03</span>
+          <h3>Verify</h3>
+          <p>Factual claims are checked against real-time web evidence.</p>
+        </article>
+        <article>
+          <span class="step-number">04</span>
+          <h3>Compare</h3>
+          <p>Evidence-backed reliability scores determine the recommendation.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>AI Response Verifier · ask once, verify independently, trust the evidence.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
